@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WADUDU MEMBERSHIP</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-image: url(WhatsApp\ Image\ 2025-07-23\ at\ 11.35.12_95f4eb4f.jpg);
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position:center;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            flex-direction: column;
+        }
+        .container {
+            text-align: center;
+            background-image: url(WhatsApp\ Image\ 2025-07-23\ at\ 11.35.12_95f4eb4f.jpg);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            width: 80%;
+            max-width: 500px;
+        }
+        body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255, 240, 200, 0.15); /* Warm overlay */
+    z-index: -1;
+}
+      
+        .btn {
+          background-color: #45a049;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            margin: 5px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        .btn:hover {
+            background: #45a049;
+        }
+        .form-popup {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            border: 3px solid #f1f1f1;
+            z-index: 9;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            width: 80%;
+            max-width: 400px;
+        }
+        .form-container {
+            padding: 10px;
+        }
+        .form-container input[type=text], 
+        .form-container input[type=password], 
+        .form-container input[type=email],
+        .form-container textarea {
+            width: 100%;
+            padding: 10px;
+            margin: 5px 0 15px 0;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        .form-container .btn {
+            width: 100%;
+            margin-bottom: 10px;
+        }
+        .form-container .cancel {
+            background: #ff3333;
+        }
+        .form-container .cancel:hover {
+            background: #cc0000;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>WELCOME TO WADUDU MEMBERSHIP</h1>
+        <div class="btn-container">
+            <button class="btn" onclick="openForm('login')">Login</button>
+            <button class="btn" onclick="openForm('register')">Register</button>
+        </div>
+    </div>
+
+    <!-- Login Form -->
+    <div id="loginForm" class="form-popup">
+        <div class="form-container">
+            <h2>Login</h2>
+            <form>
+                <label for="email"><b>Email</b></label>
+                <input type="email" placeholder="Enter Email" name="email" required>
+
+                <label for="password"><b>Password</b></label>
+                <input type="password" placeholder="Enter Password" name="password" required>
+
+                <button type="submit" class="btn">Login</button>
+                <button type="button" class="btn cancel" onclick="closeForm('login')">Close</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Register Form -->
+    <div id="registerForm" class="form-popup">
+        <div class="form-container">
+            <h2>Register</h2>
+            <form>
+                <label for="fullName"><b>Full Name</b></label>
+                <input type="text" placeholder="Enter Full Name" name="fullName" required>
+
+                <label for="email"><b>Email</b></label>
+                <input type="email" placeholder="Enter Email" name="email" required>
+
+                <label for="password"><b>Password</b></label>
+                <input type="password" placeholder="Enter Password" name="password" required>
+
+                <label for="confirmPassword"><b>Confirm Password</b></label>
+                <input type="password" placeholder="Confirm Password" name="confirmPassword" required>
+
+                <label for="reason"><b>Why do you want to join?</b></label>
+                <textarea placeholder="Enter your reason..." name="reason" rows="4" required></textarea>
+
+                <button type="submit" class="btn">Register</button>
+                <button type="button" class="btn cancel" onclick="closeForm('register')">Close</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function openForm(formType) {
+            if (formType === 'login') {
+                document.getElementById('loginForm').style.display = 'block';
+            } else if (formType === 'register') {
+                document.getElementById('registerForm').style.display = 'block';
+            }
+        }
+
+        function closeForm(formType) {
+            if (formType === 'login') {
+                document.getElementById('loginForm').style.display = 'none';
+            } else if (formType === 'register') {
+                document.getElementById('registerForm').style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>
